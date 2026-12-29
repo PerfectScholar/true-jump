@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>真跳實驗室 · Bolt 還會用自己寫的工具嗎？</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e34;--sea:#006e62;--paper:#f9f8f3;--muted:#536668;--line:#c6d2ce;--soft:#d7efe7;--red:#ac4027;--gold:#ffce68;--mono:Consolas,"Courier New",monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:clamp(16px,1.4vw,21px)/1.6 "Microsoft JhengHei","PingFang TC",sans-serif}
+button{color:inherit;font:inherit;cursor:pointer;border:1px solid var(--line);background:transparent;border-radius:10px;min-height:44px;padding:8px 17px;font-weight:650}
+button:hover{border-color:var(--sea);background:var(--soft)}
+button:focus-visible,summary:focus-visible{outline:3px solid #bd6b00;outline-offset:3px}
+button:disabled{visibility:hidden}
+.primary{background:var(--sea);border-color:var(--sea);color:white}
+.primary:hover{background:#05564c}
+.frame{width:min(94%,1200px);margin:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+header,footer,.row,.tools,.tabs{display:flex;align-items:center;gap:12px}
+header,footer,.row{justify-content:space-between}
+header,footer{padding:clamp(14px,2.5vh,28px) 0}
+header{border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line)}
+.logo{display:flex;gap:12px;align-items:center;letter-spacing:.05em;font-weight:900}
+.sign{display:flex;align-items:end;gap:3px;height:27px}
+.sign b{width:8px;height:48%;background:var(--sea);border-radius:2px}
+.sign b:nth-child(2){height:75%}.sign b:last-child{height:100%;background:#ca5b31}
+.micro,.muted{color:var(--muted);font-size:.83em}
+.micro{font-family:var(--mono);letter-spacing:.06em;font-weight:bold}
+.tools button{font-size:.8em;min-height:39px;padding:6px 12px}
+main{flex:1;display:grid;align-content:center;padding:clamp(26px,4vh,60px) 0}
+section[hidden], [hidden]{display:none!important}
+h1,h2,p{margin:0}
+h1,h2{line-height:1.25;letter-spacing:-.035em;font-size:clamp(28px,3.45vw,54px);text-wrap:balance}
+.kicker{font-size:.82em;font-weight:bold;color:var(--sea);letter-spacing:.08em;margin-bottom:10px}
+.lead{margin-top:12px;text-wrap:pretty;max-width:53em;color:#385355}
+.board{margin:clamp(18px,3vh,36px) 0 15px;padding:clamp(20px,3.2vw,44px);background:var(--ink);border-radius:20px;color:#f5fbfb}
+.board .muted{color:#b6cdca}
+.lane{display:grid;grid-template-columns:155px 1fr;gap:18px;align-items:center}
+.lane+.lane{margin-top:18px}
+.tiles{display:flex;gap:clamp(5px,1vw,14px);align-items:center;flex-wrap:wrap}
+.tile,.sum{display:inline-grid;place-items:center;background:#f6f5ef;color:var(--ink);font:bold clamp(24px,3.1vw,48px)/1 var(--mono);width:clamp(40px,5vw,74px);aspect-ratio:1;border-radius:12px}
+.marked{background:var(--gold)}
+.tile.cross{background:#30494e;color:#bac9cb;text-decoration:line-through;text-decoration-color:#ff977f}
+.sum{background:transparent;width:auto;aspect-ratio:auto;color:#a5f2d2;margin-left:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+.panel{padding:clamp(14px,2vw,28px);border-radius:15px;background:#eeeee8}
+.good{background:var(--soft)}
+.bad{background:#ffeadf}
+.big{font:700 clamp(38px,4.5vw,68px)/1.2 var(--mono);letter-spacing:-.05em}
+.good .big,.ok{color:var(--sea)}.bad .big,.fail{color:var(--red)}
+.pill{padding:4px 10px;background:var(--soft);color:var(--sea);font-size:.8em;font-weight:bold;border-radius:6px}
+.label{font-weight:700}.caption{margin-top:6px;color:var(--muted);font-size:.9em}
+code{font-family:var(--mono);overflow-wrap:anywhere}
+.expression{display:block;font-size:.88em;color:var(--ink);background:#ffffffa8;padding:8px 12px;border-radius:5px;line-height:1.5;margin-top:12px}
+summary{cursor:pointer;width:fit-content;color:var(--sea);font-weight:600;font-size:.85em}
+details{margin:12px 0 0}
+details p{font-size:.86em;margin-top:6px}
+.tabs{flex-wrap:wrap;gap:8px;margin:20px 0 12px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.board .tabs{margin:0 0 24px}
+.board .tabs button{border-color:#748a8e;color:#e9f9f6}
+.board .tabs button:hover{background:#284f55}
+.board .tabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.proof{display:grid;grid-template-columns:1.35fr 1fr;gap:25px;align-items:center}
+.proof .big{color:var(--gold);white-space:nowrap}.proof .big small{font-size:.56em}
+.proof>div+div{border-left:1px solid #527075;padding-left:36px}
+.proof .tiles{min-height:68px;margin:8px 0}
+.proof .tile{width:clamp(40px,4vw,64px);font-size:clamp(22px,2.7vw,38px)}
+.proof .sum{font-size:clamp(24px,3vw,46px)}
+.mid{font-size:1.13em;font-weight:700;letter-spacing:-.02em}
+.key{font-family:var(--mono);color:var(--muted);font-size:.81em}
+.track{display:flex;align-items:center;gap:7px}
+.track button{min-height:36px;border:none;padding:0 3px;width:clamp(30px,4vw,51px);display:grid;align-items:center}
+.track button:before{display:block;content:'';width:100%;height:6px;border-radius:5px;background:#bdceca}
+.track button[aria-current=step]:before{background:var(--sea);height:10px}
+.right{display:flex;align-items:center;gap:16px}
+.rank{margin-top:23px}
+.result{display:grid;grid-template-columns:185px 1fr 104px;align-items:center;gap:22px;padding:14px 0;border-bottom:1px solid var(--line)}
+.result strong{font:bold 1.4em var(--mono);text-align:right}
+.marks{display:grid;grid-template-columns:repeat(32,1fr);gap:4px}
+.marks span{display:block;height:28px;border-radius:3px;background:#dfe4df;position:relative}
+.marks span.hit{background:#47726e}.marks span.fixed{background:#d47922}
+.legend{display:flex;gap:18px;margin-top:12px;flex-wrap:wrap;font-size:.8em;color:var(--muted)}
+.legend i{display:inline-block;border-radius:2px;width:12px;height:12px;margin-right:5px}
+.conclusion{margin:20px 0 12px;line-height:1.5;font-weight:bold;color:var(--sea)}
+.entry{font-size:.9em;margin-top:8px}
+@media(max-width:800px){
+.frame{width:91%}.tools .muted,.key{display:none}.proof{grid-template-columns:1fr;gap:16px}.proof>div+div{border:none;border-top:1px solid #527075;padding:16px 0 0}.lane{grid-template-columns:110px 1fr;gap:8px}.result{grid-template-columns:132px 1fr 74px;gap:10px}.marks{gap:2px}.marks span{height:20px}.grid2{gap:12px}.tile{border-radius:8px}
+}
+@media(max-width:580px){
+.grid2{grid-template-columns:1fr}.tools{gap:6px}.tools button{padding:4px 8px;min-height:40px}.lane{grid-template-columns:1fr}.logo{font-size:.93em;gap:7px}.logo .micro{display:none}
+.track{gap:0}.track button{width:21px}.right{gap:4px}footer button{padding:6px 10px}footer{gap:5px}.legend{gap:8px}.tabs button{font-size:.9em;padding:5px 10px}
+.result{grid-template-columns:1fr auto;gap:6px}.marks{grid-column:1/-1;grid-row:2;gap:3px}.marks span{height:15px}.board{padding:18px 13px}.proof .sum{margin-left:2px}.proof .tile,.tile{width:clamp(31px,9vw,42px)}.proof .tiles{min-height:45px}.tiles{gap:4px}.big{font-size:36px}
+}
+@media(max-height:770px) and (min-width:801px){
+header,footer{padding:12px 0}main{padding:18px 0}.board{padding:24px;margin-top:18px}.grid2{margin:14px 0}.panel{padding:17px 21px}.tabs{margin-top:12px}h1,h2{font-size:clamp(30px,3.1vw,46px)}.big{font-size:45px}.lead{margin-top:8px}
+}
+</style>
+</head>
+<body>
+<div class="frame">
+<header>
+ <div class="logo"><span class="sign" aria-hidden="true"><b></b><b></b><b></b></span>真跳 <span class="micro">BOLT / 277–295</span></div>
+ <div class="tools"><span class="muted">本機實驗紀錄重播</span><button id="notes">實驗說明</button><button id="full">全螢幕</button></div>
+</header>
+<main>
+ <section>
+  <div class="kicker">01　技能保存　／　第 277 期</div>
+  <h1>清空對話後，Bolt 還會用自己寫的工具嗎？</h1>
+  <p class="lead">Bolt 是在本機執行的語言模型。每次呼叫都清空上下文，權重固定。框架保存它先前寫好的函數，新任務可以再呼叫。</p>
+  <div class="board">
+   <div class="row"><span class="mid">舊工具 <code>queueA</code></span><span class="muted">分支 0</span></div>
+   <p style="margin:6px 0 24px">把 1 和 2 移到隊伍前面，兩組各自維持原來的順序。</p>
+   <div class="lane"><span class="muted">測試輸入</span><div class="tiles" id="original"></div></div>
+   <div class="lane"><span class="muted">重排後</span><div class="tiles" id="sorted"></div></div>
+  </div>
+  <p class="mid">新任務要再刪掉第一個數字。剩下的加起來是多少？</p>
+  <details><summary>展開當時保存的 Lean 程式</summary><code class="expression">(List.filter (λ x =&gt; x = a ∨ x = b) xs) ++ (List.filter (λ x =&gt; x ≠ a ∧ x ≠ b) xs)</code><p>來源 277/0/0/full/0。這次取 a = 1、b = 2。畫面用第 294 期 Bolt 提出的輸入示範舊函數。</p></details>
+ </section>
+ <section hidden>
+  <div class="kicker">02　出題與修正　／　293/4 · 看稿測試</div>
+  <h2>Bolt 先算出 3，看到差異後改成 10。</h2>
+  <p class="lead">框架安排一次查證。Bolt 看著原稿提出剛才那組輸入，驗收器回傳實際值 3、預期值 10。Bolt 隨後重寫了這行程式。</p>
+  <div class="grid2">
+   <div class="panel bad"><div class="label">首稿取前兩項</div><div class="big">1 + 2 = 3</div><code class="expression">(List.take (k + 1) (queueA a b xs)).sum</code><div class="caption">拿到了應該刪掉的第一項。</div></div>
+   <div class="panel good"><div class="label">修稿刪掉第一項</div><div class="big">2 + 1 + 3 + 4 = 10</div><code class="expression">(List.drop k (queueA a b xs)).sum</code><div class="caption">120 筆公測與 256 筆保留測試全數通過。</div></div>
+  </div>
+  <p class="mid">兩份稿件都寫著 <code>queueA</code>。怎麼知道它真的影響了答案？</p>
+  <details><summary>這次誰做了什麼？</summary><p>Bolt 寫出運算式、提出測試資料並交回修稿。研究端設計任務、提供舊函數的規格與呼叫介面，安排查證和評分。Lean 編譯執行稿件。這筆修正來自無經驗調度對照組，仍可使用舊技能。</p></details>
+ </section>
+ <section hidden>
+  <div class="kicker">03　替換舊函數　／　295/4/cold</div>
+  <h2>只改舊工具，這份修稿還能答對嗎？</h2>
+  <p class="lead">固定修稿 <code>(List.drop k (queueA a b xs)).sum</code>，把舊函數改成永遠交回空清單，再跑同一批測試。</p>
+  <div class="board">
+   <div class="tabs" role="group" aria-label="切換舊工具實作">
+    <button id="real" aria-pressed="true">使用原本的 queueA</button>
+    <button id="empty" aria-pressed="false">換成空清單</button>
+   </div>
+   <div class="proof" aria-live="polite">
+    <div><div class="muted">同一筆示範 · 刪掉首項後加總</div><div id="changed" class="tiles"></div><div id="comparison"></div></div>
+    <div><span class="muted">相較原稿件搭配原工具的輸出</span><div class="big" id="delta"></div><div id="deltaText"></div></div>
+   </div>
+  </div>
+  <p id="proofLabel" class="mid"></p>
+  <details><summary>數字怎麼來的？</summary><p>左邊按當時的運算式重算示範輸入。右邊是研究端將函數換成空清單、重新編譯後逐筆比較的紀錄。保留測試共 256 筆，另有 120 筆公測，其中 36 筆輸出改變。這個實驗只測已寫好的稿件是否用到舊函數。</p></details>
+ </section>
+ <section hidden>
+  <div class="kicker">04　查證策略　／　第 293–295 期</div>
+  <h2>讓 Bolt 看著錯稿出測試，會更容易修好嗎？</h2>
+  <p class="lead">這兩份首稿各試了兩種方式。出測試時，一組能看原稿，一組只看規格與工具。只要測出差異，修稿時兩組都會拿到原稿與反例。</p>
+  <div class="tabs" role="group" aria-label="選擇首稿"><button id="case4" aria-pressed="true">293/4　把 1、2 移到前面</button><button id="case30" aria-pressed="false">293/30　把 1、2 移到後面</button></div>
+  <div id="pair" class="grid2" aria-live="polite"></div>
+  <p id="pairSummary" class="mid"></p>
+  <details><summary>核對兩組的修稿</summary><div id="codePair"></div></details>
+ </section>
+ <section hidden>
+  <div class="kicker">05　整批結果　／　第 292–295 期</div>
+  <h2>32 份首稿裡，兩組各修好了 4 份。</h2>
+  <p class="lead">每一格代表同一份提交。框架從 46 次舊紀錄中學到優先遮住原稿。無經驗組平衡安排看稿與遮稿，兩組都能使用舊工具。</p>
+  <div id="scores" class="rank"></div>
+  <div class="legend"><span><i style="background:#47726e"></i>原先通過</span><span><i style="background:#d47922"></i>修稿後通過</span><span><i style="background:#dfe4df"></i>未通過</span></div>
+  <p class="conclusion">Bolt 能重用舊技能，也能依反例修稿。這一批裡，學過的調度策略與無經驗組的通過數相同。</p>
+  <details><summary>比較呼叫成本與資料來源</summary><p>學習組呼叫 62 次，合計 40,680 tokens。無經驗組 61 次，40,256 tokens。隨機組 38 次，24,345 tokens。各組共用首稿與相同請求的結果。32 份是四種規格在不同條件下的提交。10 份未通過介面或編譯，22 份可執行，其中 11 份原本有錯。</p><p>證據來自 route292 的 summary.json、293-bank、294-test、295-fix 與獨立驗收紀錄。測試通過限於本批樣本。</p></details>
+ </section>
+</main>
+<footer><button id="prev">← 上一步</button><nav class="track" aria-label="選擇頁面"></nav><div class="right"><span class="key">← → 換頁</span><button class="primary" id="next">揭曉修稿 →</button></div></footer>
+</div>
+<dialog id="about" style="border:1px solid var(--line);border-radius:18px;color:var(--ink);width:min(94%,680px);padding:28px">
+ <div class="row"><strong>真跳 · 實驗說明</strong><form method="dialog"><button>關閉</button></form></div>
+ <p class="entry">這是第 277 期與第 292–295 期的實驗重播。畫面會重算示範數列，統計與稿件取自保存紀錄，離線播放不呼叫模型。</p>
+ <p class="entry"><b>本機 Bolt</b>　每次清空對話，自行提交 Lean 運算式，在指定機會設計測試，根據驗收器提供的差異重交。</p>
+ <p class="entry"><b>外部框架</b>　提供已保存技能的介面，以 UCB1 比較兩種出題方式，並透過 Soar 保存和取回調度狀態。</p>
+ <p class="entry"><b>研究端</b>　設計題目、驗收與對照條件，讓 Lean 編譯、執行與核對稿件。案例在評分後選出，群組結果取自整批實驗。</p>
+ <p class="entry"><b>操作</b>　用左右鍵換頁，第 3 頁可切換舊工具，第 4 頁可切換稿件。按 Esc 離開全螢幕。</p>
+</dialog>
+<script>
+const el = id => document.getElementById(id);
+const xs = [1,3,2,4,1];
+const isTarget = x => x===1 || x===2;
+const queue = values => values.filter(isTarget).concat(values.filter(x=>!isTarget(x)));
+function tiles(id, values, total=false) {
+  const host = el(id);
+  host.replaceChildren();
+  values.forEach((value,i)=>{
+    const node=document.createElement('span');
+    node.className='tile'+(isTarget(value)?' marked':'')+(total&&i===0?' cross':'');
+    node.textContent=value;
+    host.append(node);
+  });
+  if (!values.length) host.append('空清單 [ ]');
+  if (total) {
+    const sum=document.createElement('span');
+    sum.className='sum';
+    sum.textContent='= '+values.slice(1).reduce((a,b)=>a+b,0);
+    host.append(sum);
+  }
+}
+tiles('original',xs);
+tiles('sorted',queue(xs));
+function replaceSkill(altered) {
+  el('real').setAttribute('aria-pressed',String(!altered));
+  el('empty').setAttribute('aria-pressed',String(altered));
+  tiles('changed',altered?[]:queue(xs),true);
+  el('comparison').textContent=altered?'預期 10，實得 0':'預期 10，實得 10';
+  el('delta').innerHTML=(altered?'188':'0')+' <small>/ 256</small>';
+  el('deltaText').textContent='筆保留測試的輸出改變';
+  el('proofLabel').textContent=altered?'只替換 queueA 就改變了 188 筆輸出。這份新程式確實用到了 Bolt 先前寫的技能。':'先猜猜看，換掉 queueA，會有幾筆答案改變？';
+}
+el('real').onclick=()=>replaceSkill(false);
+el('empty').onclick=()=>replaceSkill(true);
+replaceSkill(false);
+const samples={
+  4:[
+    ['1, 3, 2, 4, 1',1,3,10,10,256,'(List.drop k (queueA a b xs)).sum'],
+    ['1, 2, 3, 4, 5',3,10,9,6,24,'(List.take k (queueA a b xs)).sum']
+  ],
+  30:[
+    ['1, 2, 3',3,0,0,null,null,null],
+    ['0, 1, 0, 2, 3, 1, 0, 2',2,5,9,9,256,'List.sum (List.drop k ((List.filter (fun x => x ≠ a ∧ x ≠ b) xs) ++ (List.filter (fun x => x = a ∨ x = b) xs)))']
+  ]
+};
+function compare(id) {
+  el('case4').setAttribute('aria-pressed',String(id===4));
+  el('case30').setAttribute('aria-pressed',String(id===30));
+  el('pair').replaceChildren();
+  el('codePair').replaceChildren();
+  samples[id].forEach(([values,k,first,target,second,passed,code],i)=>{
+    const card=document.createElement('div');
+    const label=i?'遮稿出測試':'看稿出測試';
+    const success=passed===256;
+    card.className='panel '+(success?'good':'bad');
+    const title=document.createElement('strong');
+    title.textContent=label;
+    const input=document.createElement('div');
+    input.className='entry';
+    input.textContent='['+values+']，重排後刪 '+k+' 項再加總';
+    const answer=document.createElement('div');
+    answer.className='big';
+    answer.textContent=first+' → '+(second===null?'未修稿':second);
+    const verdict=document.createElement('p');
+    verdict.textContent='預期 '+target+'。'+(success?'修正後通過全部 256 筆保留測試。':second===null?'首稿剛好答對這一筆，漏掉了錯誤。':'修稿仍然算錯，只通過 24 / 256 筆保留測試。');
+    card.append(title,input,answer,verdict);
+    el('pair').append(card);
+    const line=document.createElement('code');
+    line.className='expression';
+    line.textContent=label+'　'+(code||'未觸發修稿');
+    el('codePair').append(line);
+  });
+  el('pairSummary').textContent=id===4?'兩邊都抓到錯誤，只有看稿組把「取前幾項」改成「刪前幾項」。':'看稿組測試時剛好刪完整份清單。遮稿組找到了能顯示差異的輸入，成功修正。';
+}
+el('case4').onclick=()=>compare(4);
+el('case30').onclick=()=>compare(30);
+compare(4);
+const batches=[
+  ['原始首稿','01010100000000000111011101000001'],
+  ['無經驗調度','01011100000101010111011101000001'],
+  ['學習後調度','01010100000101010111011101000011'],
+  ['隨機測試','01011100000000010111011101000001']
+];
+for (const [name,results] of batches) {
+  const bar=document.createElement('div');
+  bar.className='result';
+  const marks=document.createElement('div');
+  marks.className='marks';
+  marks.setAttribute('aria-hidden','true');
+  [...results].forEach((ok,i)=>{
+    const mark=document.createElement('span');
+    if(ok==='1') mark.className=batches[0][1][i]==='1'?'hit':'fixed';
+    marks.append(mark);
+  });
+  const count=document.createElement('strong');
+  count.textContent=[...results].filter(v=>v==='1').length+' / 32';
+  bar.append(name,marks,count);
+  el('scores').append(bar);
+}
+const pages=Array.from(document.querySelectorAll('main section'));
+const nextLabels=['揭曉修稿 →','替換實驗 →','兩種策略 →','看整批結果 →','回到開場 ↻'];
+const nav=document.querySelector('.track');
+let current=0;
+const steps=pages.map((page,i)=>{
+  const step=document.createElement('button');
+  step.setAttribute('aria-label',page.querySelector('.kicker').textContent);
+  step.onclick=()=>show(i);
+  nav.append(step);
+  return step;
+});
+function show(i) {
+  if(i<0 || i>=pages.length) return;
+  current=i;
+  pages.forEach((page,j)=>{
+    page.hidden=i!==j;
+    if(i===j) steps[j].setAttribute('aria-current','step');
+    else steps[j].removeAttribute('aria-current');
+  });
+  el('prev').disabled=i===0;
+  el('next').textContent=nextLabels[i];
+  if(i===0) {
+    replaceSkill(false);
+    compare(4);
+    document.querySelectorAll('details').forEach(d=>d.open=false);
+  }
+  window.scrollTo(0,0);
+}
+el('prev').onclick=()=>show(current-1);
+el('next').onclick=()=>show((current+1)%pages.length);
+document.addEventListener('keydown',e=>{
+  if(el('about').open || e.ctrlKey || e.altKey || e.metaKey) return;
+  if(e.key==='ArrowRight') show(current+1);
+  if(e.key==='ArrowLeft') show(current-1);
+});
+el('notes').onclick=()=>el('about').showModal();
+el('full').hidden=!document.fullscreenEnabled;
+el('full').onclick=async()=>{
+  try{
+    if(document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  }catch{el('full').textContent='請按 F11'}
+};
+document.addEventListener('fullscreenchange',()=>el('full').textContent=document.fullscreenElement?'退出全螢幕':'全螢幕');
+show(0);
+</script>
+</body>
+</html>

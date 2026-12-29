@@ -1,0 +1,12 @@
+sp {chunk*apply*t4-1
+    :chunk
+    (state <s1> ^superstate nil ^operator <o1> ^smem <s2> ^io <i2>)
+    (<o1> ^name select)
+    (<s2> ^result <r1>)
+    (<r1> ^retrieved <r2>)
+    (<r2> ^fn <f1> ^input <i1> ^shape <s3> ^goal <g1>)
+    (<i2> ^input-link <i3>)
+    (<i3> ^input <i1> ^shape <s3> ^need <g1>)
+    -->
+    (<s1> ^decision <f1>)
+}

@@ -1,0 +1,44 @@
+# Local configuration, private inputs and credentials
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+.secrets/
+.codex/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Generated trials, logs, model weights and archives
+/framework/*/
+*.db
+*.db-*
+*.sqlite*
+*.jsonl
+*.log
+*.gguf
+*.safetensors
+*.pt
+*.bin
+*.zip
+*.7z
+*.tar*
+/runs/
+/models/
+/outputs/
+
+# Lean and native runtime files
+.lake/
+*.olean
+*.ilean
+*.so
+*.dll
+*.dylib
+*.exe

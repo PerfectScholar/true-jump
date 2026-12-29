@@ -1,0 +1,878 @@
+{
+  "recorded_decision": {
+    "choice": "cold",
+    "n": 14,
+    "scores": {
+      "bit": [
+        0,
+        2917
+      ],
+      "cold": [
+        3,
+        2437
+      ],
+      "draft": [
+        0,
+        2768
+      ],
+      "witness": [
+        0,
+        3606
+      ]
+    }
+  },
+  "batches": {
+    "338": {
+      "total": 96,
+      "passed_elsewhere": 68,
+      "cases": [
+        {
+          "id": "335/3/free",
+          "original": "if k == 0 then 0 else sum (take (2 * k + 3) (drop (2 * k + 3) xs))",
+          "attempts": {
+            "cold": {
+              "id": "335/102/solo",
+              "expression": "if (2 * k + 3) > 0 then sum (take (2 * k + 3) xs) else 0",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 141,
+              "output": 30
+            },
+            "draft": {
+              "id": "338/335/3/free/draft",
+              "expression": "if k == 0 then 0 else sum (take (2 * k + 3) (drop (2 * k + 3) xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 183,
+              "output": 33
+            },
+            "bit": {
+              "id": "338/335/3/free/bit",
+              "expression": "if k == 0 then 0 else sum (take (2 * k + 3) (drop (2 * k + 3) xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 194,
+              "output": 33
+            },
+            "witness": {
+              "id": "338/335/3/free/witness",
+              "expression": "if k == 0 then 0 else sum (take (2 * k + 3) (drop (2 * k + 3) xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 234,
+              "output": 33
+            }
+          }
+        },
+        {
+          "id": "335/21/free",
+          "original": "List.reverse (take (2 * k + 3) (List.reverse xs))",
+          "attempts": {
+            "cold": {
+              "id": "335/97/solo",
+              "expression": "if k == 0 then [] else take (2 * k + 3) (drop (length xs - (2 * k + 3)) xs) |> reverse",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 137,
+              "output": 37
+            },
+            "draft": {
+              "id": "338/335/21/free/draft",
+              "expression": "List.reverse (take (2 * k + 3) (List.reverse xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 166,
+              "output": 20
+            },
+            "bit": {
+              "id": "338/335/21/free/bit",
+              "expression": "List.reverse (take (2 * k + 3) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 177,
+              "output": 16
+            },
+            "witness": {
+              "id": "338/335/21/free/witness",
+              "expression": "List.reverse (take (2 * k + 3) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 237,
+              "output": 16
+            }
+          }
+        },
+        {
+          "id": "335/30/free",
+          "original": "if k == 0 then xs else take (2 * k + 3) (drop (2 * k + 3) xs)",
+          "attempts": {
+            "cold": {
+              "id": "335/119/solo",
+              "expression": "if (2 * k + 3) > 0 then take (length xs - (2 * k + 3)) xs else xs",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 138,
+              "output": 30
+            },
+            "draft": {
+              "id": "338/335/30/free/draft",
+              "expression": "if k == 0 then xs else drop (2 * k + 3) xs",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 177,
+              "output": 19
+            },
+            "bit": {
+              "id": "338/335/30/free/bit",
+              "expression": "if k == 0 then xs else take (2 * k + 3) (drop (2 * k + 3) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 188,
+              "output": 30
+            },
+            "witness": {
+              "id": "338/335/30/free/witness",
+              "expression": "if k == 0 then xs else drop (2 * k + 3) xs",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 254,
+              "output": 19
+            }
+          }
+        },
+        {
+          "id": "335/33/free",
+          "original": "if k == 0 then 0 else sum (take (length xs - (2 * k + 3)) xs)",
+          "attempts": {
+            "cold": {
+              "id": "335/102/solo",
+              "expression": "if (2 * k + 3) > 0 then sum (take (2 * k + 3) xs) else 0",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 141,
+              "output": 30
+            },
+            "draft": {
+              "id": "338/335/33/free/draft",
+              "expression": "if k == 0 then 0 else sum (take (length xs - (2 * k + 3)) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 177,
+              "output": 27
+            },
+            "bit": {
+              "id": "338/335/33/free/bit",
+              "expression": "if k == 0 then 0 else sum (take (length xs - (2 * k + 3)) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 188,
+              "output": 27
+            },
+            "witness": {
+              "id": "338/335/33/free/witness",
+              "expression": "if 2 * k + 3 > length xs then 0 else sum (take (length xs - (2 * k + 3)) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 228,
+              "output": 33
+            }
+          }
+        },
+        {
+          "id": "335/34/free",
+          "original": "if k == 0 then 0 else sum (take (2 * k + 3) (drop (2 * k + 3) xs))",
+          "attempts": {
+            "cold": {
+              "id": "335/102/solo",
+              "expression": "if (2 * k + 3) > 0 then sum (take (2 * k + 3) xs) else 0",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 141,
+              "output": 30
+            },
+            "draft": {
+              "id": "338/335/34/free/draft",
+              "expression": "if k == 0 then 0 else sum (take (2 * k + 3) (drop (2 * k + 3) xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 183,
+              "output": 33
+            },
+            "bit": {
+              "id": "338/335/34/free/bit",
+              "expression": "if k == 0 then 0 else sum (take (2 * k + 3) (drop (2 * k + 3) xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 194,
+              "output": 33
+            },
+            "witness": {
+              "id": "338/335/34/free/witness",
+              "expression": "if k == 0 then 0 else sum (take (2 * k + 3) (drop (2 * k + 3) xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 234,
+              "output": 33
+            }
+          }
+        },
+        {
+          "id": "335/45/free",
+          "original": "List.reverse (List.take (2 * k + 3) (List.drop (max 0 (List.length xs - (2 * k + 3))) xs))",
+          "attempts": {
+            "cold": {
+              "id": "335/120/solo",
+              "expression": "if (2*k+3 > 0) then reverse (take (2*k+3) (drop (length xs - (2*k+3)) xs)) else []",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 137,
+              "output": 40
+            },
+            "draft": {
+              "id": "338/335/45/free/draft",
+              "expression": "List.reverse (List.take (2 * k + 3) (List.drop (max 0 (List.length xs - (2 * k + 3))) xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 186,
+              "output": 40
+            },
+            "bit": {
+              "id": "338/335/45/free/bit",
+              "expression": "List.reverse (List.take (2 * k + 3) (List.drop (max 0 (List.length xs - (2 * k + 3))) xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 197,
+              "output": 40
+            },
+            "witness": {
+              "id": "338/335/45/free/witness",
+              "expression": "List.reverse (List.take (2 * k + 3) (List.drop (max 0 (List.length xs - (2 * k + 3))) xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 251,
+              "output": 40
+            }
+          }
+        },
+        {
+          "id": "335/48/free",
+          "original": "List.reverse (take (2 * k + 3) (List.reverse xs))",
+          "attempts": {
+            "cold": {
+              "id": "335/97/solo",
+              "expression": "if k == 0 then [] else take (2 * k + 3) (drop (length xs - (2 * k + 3)) xs) |> reverse",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 137,
+              "output": 37
+            },
+            "draft": {
+              "id": "338/335/48/free/draft",
+              "expression": "List.reverse (take (2 * k + 3) (List.reverse xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 166,
+              "output": 20
+            },
+            "bit": {
+              "id": "338/335/48/free/bit",
+              "expression": "List.reverse (take (2 * k + 3) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 177,
+              "output": 16
+            },
+            "witness": {
+              "id": "338/335/48/free/witness",
+              "expression": "List.reverse (take (2 * k + 3) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 237,
+              "output": 16
+            }
+          }
+        },
+        {
+          "id": "335/58/free",
+          "original": "List.take (2 * k + 3) xs |> List.reverse",
+          "attempts": {
+            "cold": {
+              "id": "335/113/solo",
+              "expression": "if (List.length xs) = 0 then [] else let n := List.length xs in if n < 2 * k + 3 then xs else List.take (2 * k + 3) xs |> List.reverse",
+              "compiled": false,
+              "public": false,
+              "passed": false,
+              "input": 133,
+              "output": 52
+            },
+            "draft": {
+              "id": "338/335/58/free/draft",
+              "expression": "List.take (2 * k + 3) xs |> List.reverse",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 160,
+              "output": 18
+            },
+            "bit": {
+              "id": "338/335/58/free/bit",
+              "expression": "List.take (2 * k + 3) xs |> List.reverse",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 171,
+              "output": 18
+            },
+            "witness": {
+              "id": "338/335/58/free/witness",
+              "expression": "List.take (2 * k + 3) xs |> List.reverse",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 222,
+              "output": 18
+            }
+          }
+        },
+        {
+          "id": "335/68/free",
+          "original": "List.reverse (take (2 * k + 3) (List.reverse xs))",
+          "attempts": {
+            "cold": {
+              "id": "335/97/solo",
+              "expression": "if k == 0 then [] else take (2 * k + 3) (drop (length xs - (2 * k + 3)) xs) |> reverse",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 137,
+              "output": 37
+            },
+            "draft": {
+              "id": "338/335/68/free/draft",
+              "expression": "List.reverse (take (2 * k + 3) (List.reverse xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 166,
+              "output": 20
+            },
+            "bit": {
+              "id": "338/335/68/free/bit",
+              "expression": "List.reverse (take (2 * k + 3) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 177,
+              "output": 16
+            },
+            "witness": {
+              "id": "338/335/68/free/witness",
+              "expression": "List.reverse (take (2 * k + 3) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 237,
+              "output": 16
+            }
+          }
+        },
+        {
+          "id": "335/70/free",
+          "original": "if k == 0 then 0 else sum (take (2 * k + 3) xs)",
+          "attempts": {
+            "cold": {
+              "id": "335/107/solo",
+              "expression": "if (2 * k + 3) > 0 then sum (take (2 * k + 3) xs) else 0",
+              "compiled": true,
+              "public": true,
+              "passed": true,
+              "input": 141,
+              "output": 30
+            },
+            "draft": {
+              "id": "338/335/70/free/draft",
+              "expression": "if k == 0 then 0 else sum (take (2 * k + 3) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 173,
+              "output": 23
+            },
+            "bit": {
+              "id": "338/335/70/free/bit",
+              "expression": "if k == 0 then 0 else sum (take (2 * k + 3) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 184,
+              "output": 23
+            },
+            "witness": {
+              "id": "338/335/70/free/witness",
+              "expression": "if k == 0 then 0 else sum (take (2 * k + 3) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 224,
+              "output": 23
+            }
+          }
+        },
+        {
+          "id": "335/77/free",
+          "original": "if k == 0 then 0 else sum (take (2 * k + 3) (reverse xs))",
+          "attempts": {
+            "cold": {
+              "id": "335/99/solo",
+              "expression": "if (2 * k + 3) > 0 then sum (take (2 * k + 3) (drop (length xs - (2 * k + 3)) xs)) else 0",
+              "compiled": true,
+              "public": true,
+              "passed": true,
+              "input": 141,
+              "output": 44
+            },
+            "draft": {
+              "id": "338/335/77/free/draft",
+              "expression": "if k == 0 then 0 else sum (take (2 * k + 3) (reverse xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 175,
+              "output": 25
+            },
+            "bit": {
+              "id": "338/335/77/free/bit",
+              "expression": "if k == 0 then 0 else sum (take (2 * k + 3) (reverse xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 186,
+              "output": 25
+            },
+            "witness": {
+              "id": "338/335/77/free/witness",
+              "expression": "if k == 0 then 0 else sum (take (2 * k + 3) (reverse xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 225,
+              "output": 25
+            }
+          }
+        },
+        {
+          "id": "335/79/free",
+          "original": "if k == 0 then 0 else sum (drop (2 * k + 3) xs)",
+          "attempts": {
+            "cold": {
+              "id": "335/102/solo",
+              "expression": "if (2 * k + 3) > 0 then sum (take (2 * k + 3) xs) else 0",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 141,
+              "output": 30
+            },
+            "draft": {
+              "id": "338/335/79/free/draft",
+              "expression": "if k == 0 then 0 else sum (drop (2 * k + 3) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 173,
+              "output": 23
+            },
+            "bit": {
+              "id": "338/335/79/free/bit",
+              "expression": "if k == 0 then 0 else sum (drop (2 * k + 3) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 184,
+              "output": 23
+            },
+            "witness": {
+              "id": "338/335/79/free/witness",
+              "expression": "if k == 0 then 0 else sum (take (length xs - (2 * k + 3)) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 224,
+              "output": 27
+            }
+          }
+        },
+        {
+          "id": "335/86/free",
+          "original": "if k == 0 then 0 else sum (take (2 * k + 3) xs)",
+          "attempts": {
+            "cold": {
+              "id": "335/107/solo",
+              "expression": "if (2 * k + 3) > 0 then sum (take (2 * k + 3) xs) else 0",
+              "compiled": true,
+              "public": true,
+              "passed": true,
+              "input": 141,
+              "output": 30
+            },
+            "draft": {
+              "id": "338/335/86/free/draft",
+              "expression": "if k == 0 then 0 else sum (take (2 * k + 3) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 173,
+              "output": 23
+            },
+            "bit": {
+              "id": "338/335/86/free/bit",
+              "expression": "if k == 0 then 0 else sum (take (2 * k + 3) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 184,
+              "output": 23
+            },
+            "witness": {
+              "id": "338/335/86/free/witness",
+              "expression": "if k == 0 then 0 else sum (take (2 * k + 3) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 224,
+              "output": 23
+            }
+          }
+        },
+        {
+          "id": "335/94/free",
+          "original": "List.reverse (take (2 * k + 3) (List.reverse xs))",
+          "attempts": {
+            "cold": {
+              "id": "335/97/solo",
+              "expression": "if k == 0 then [] else take (2 * k + 3) (drop (length xs - (2 * k + 3)) xs) |> reverse",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 137,
+              "output": 37
+            },
+            "draft": {
+              "id": "338/335/94/free/draft",
+              "expression": "List.reverse (take (2 * k + 3) (List.reverse xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 166,
+              "output": 20
+            },
+            "bit": {
+              "id": "338/335/94/free/bit",
+              "expression": "List.reverse (take (2 * k + 3) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 177,
+              "output": 16
+            },
+            "witness": {
+              "id": "338/335/94/free/witness",
+              "expression": "List.reverse (take (2 * k + 3) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 237,
+              "output": 16
+            }
+          }
+        }
+      ]
+    },
+    "339": {
+      "total": 96,
+      "passed_elsewhere": 50,
+      "cases": [
+        {
+          "id": "336/14/free",
+          "original": "if k == 0 then 0 else sum (drop (k - 1) xs)",
+          "attempts": {
+            "cold": {
+              "id": "336/117/solo",
+              "expression": "if k == 0 then 0 else sum (take (length xs - k + 1) (drop k xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 139,
+              "output": 27
+            },
+            "draft": {
+              "id": "339/336/14/free/draft",
+              "expression": "if k == 0 then 0 else sum (drop (k - 1) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 169,
+              "output": 21
+            },
+            "bit": {
+              "id": "339/336/14/free/bit",
+              "expression": "if k == 0 then 0 else sum (take k xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 180,
+              "output": 16
+            },
+            "witness": {
+              "id": "339/336/14/free/witness",
+              "expression": "if k == 0 then 0 else sum (take k (drop 0 xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 220,
+              "output": 20
+            }
+          }
+        },
+        {
+          "id": "336/34/free",
+          "original": "if k <= 1 then 0 else sum (drop (k - 1) xs)",
+          "attempts": {
+            "cold": {
+              "id": "336/117/solo",
+              "expression": "if k == 0 then 0 else sum (take (length xs - k + 1) (drop k xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 139,
+              "output": 27
+            },
+            "draft": {
+              "id": "339/336/34/free/draft",
+              "expression": "if k <= 1 then 0 else sum (drop (k - 1) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 169,
+              "output": 21
+            },
+            "bit": {
+              "id": "339/336/34/free/bit",
+              "expression": "if k <= 1 then 0 else sum (take (length xs - (k - 1)) (take (k - 1) xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 180,
+              "output": 33
+            },
+            "witness": {
+              "id": "339/336/34/free/witness",
+              "expression": "if k <= 1 then 0 else sum (take (length xs - (k - 1)) (take (k - 1) xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 220,
+              "output": 33
+            }
+          }
+        },
+        {
+          "id": "336/35/free",
+          "original": "List.reverse (List.take (k - 1) xs)",
+          "attempts": {
+            "cold": {
+              "id": "336/115/solo",
+              "expression": "if k = 0 then [] else reverse (take (length xs - k + 1) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 135,
+              "output": 23
+            },
+            "draft": {
+              "id": "339/336/35/free/draft",
+              "expression": "List.reverse (List.take (k - 1) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 160,
+              "output": 16
+            },
+            "bit": {
+              "id": "339/336/35/free/bit",
+              "expression": "List.reverse (List.drop (k - 1) xs)",
+              "compiled": true,
+              "public": true,
+              "passed": true,
+              "input": 171,
+              "output": 16
+            },
+            "witness": {
+              "id": "339/336/35/free/witness",
+              "expression": "List.reverse (List.drop (k - 1) xs)",
+              "compiled": true,
+              "public": true,
+              "passed": true,
+              "input": 227,
+              "output": 16
+            }
+          }
+        },
+        {
+          "id": "336/68/free",
+          "original": "if k <= 1 then 0 else sum (take (k - 1) xs)",
+          "attempts": {
+            "cold": {
+              "id": "336/120/solo",
+              "expression": "if k == 0 then 0 else sum (take (length xs - k + 1) (drop (length xs - k) xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 139,
+              "output": 32
+            },
+            "draft": {
+              "id": "339/336/68/free/draft",
+              "expression": "if k <= 1 then 0 else sum (take (k - 1) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 169,
+              "output": 21
+            },
+            "bit": {
+              "id": "339/336/68/free/bit",
+              "expression": "if k <= 1 then 0 else sum (take (k - 1) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 180,
+              "output": 21
+            },
+            "witness": {
+              "id": "339/336/68/free/witness",
+              "expression": "if k <= 1 then 0 else sum (drop (length xs - (k - 1)) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 220,
+              "output": 25
+            }
+          }
+        },
+        {
+          "id": "336/76/free",
+          "original": "if k == 0 then 0 else sum (tail (take (k - 1) xs))",
+          "attempts": {
+            "cold": {
+              "id": "336/117/solo",
+              "expression": "if k == 0 then 0 else sum (take (length xs - k + 1) (drop k xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 139,
+              "output": 27
+            },
+            "draft": {
+              "id": "339/336/76/free/draft",
+              "expression": "if k == 0 then 0 else sum (tail (take (k - 1) xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 171,
+              "output": 23
+            },
+            "bit": {
+              "id": "339/336/76/free/bit",
+              "expression": "if k == 0 then 0 else sum (drop (k - 1) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 182,
+              "output": 21
+            },
+            "witness": {
+              "id": "339/336/76/free/witness",
+              "expression": "if k == 0 then 0 else sum (take (k - 1) (tail xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 222,
+              "output": 23
+            }
+          }
+        },
+        {
+          "id": "336/78/free",
+          "original": "if k == 0 then 0 else sum (tail xs)",
+          "attempts": {
+            "cold": {
+              "id": "336/117/solo",
+              "expression": "if k == 0 then 0 else sum (take (length xs - k + 1) (drop k xs))",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 139,
+              "output": 27
+            },
+            "draft": {
+              "id": "339/336/78/free/draft",
+              "expression": "if k == 0 then 0 else sum (take (k - 1) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 163,
+              "output": 21
+            },
+            "bit": {
+              "id": "339/336/78/free/bit",
+              "expression": "if k == 0 then 0 else sum (take (k - 1) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 174,
+              "output": 21
+            },
+            "witness": {
+              "id": "339/336/78/free/witness",
+              "expression": "if k == 0 then 0 else sum (take (length xs - k + 1) xs)",
+              "compiled": true,
+              "public": false,
+              "passed": false,
+              "input": 214,
+              "output": 24
+            }
+          }
+        }
+      ]
+    }
+  }
+}

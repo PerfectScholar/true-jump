@@ -1,0 +1,987 @@
+{
+  "history": [
+    {
+      "arm": "cold",
+      "hit": 1
+    },
+    {
+      "arm": "blind",
+      "hit": 1
+    },
+    {
+      "arm": "cold",
+      "hit": 1
+    },
+    {
+      "arm": "blind",
+      "hit": 1
+    },
+    {
+      "arm": "cold",
+      "hit": 1
+    },
+    {
+      "arm": "blind",
+      "hit": 1
+    },
+    {
+      "arm": "cold",
+      "hit": 0
+    },
+    {
+      "arm": "blind",
+      "hit": 1
+    },
+    {
+      "arm": "blind",
+      "hit": 1
+    },
+    {
+      "arm": "blind",
+      "hit": 1
+    },
+    {
+      "arm": "blind",
+      "hit": 1
+    },
+    {
+      "arm": "cold",
+      "hit": 1
+    },
+    {
+      "arm": "blind",
+      "hit": 1
+    },
+    {
+      "arm": "cold",
+      "hit": 0
+    },
+    {
+      "arm": "blind",
+      "hit": 1
+    },
+    {
+      "arm": "blind",
+      "hit": 1
+    },
+    {
+      "arm": "blind",
+      "hit": 0
+    },
+    {
+      "arm": "cold",
+      "hit": 0
+    },
+    {
+      "arm": "blind",
+      "hit": 0
+    },
+    {
+      "arm": "blind",
+      "hit": 0
+    },
+    {
+      "arm": "cold",
+      "hit": 1
+    },
+    {
+      "arm": "cold",
+      "hit": 0
+    },
+    {
+      "arm": "blind",
+      "hit": 1
+    },
+    {
+      "arm": "blind",
+      "hit": 1
+    },
+    {
+      "arm": "blind",
+      "hit": 1
+    },
+    {
+      "arm": "blind",
+      "hit": 1
+    },
+    {
+      "arm": "blind",
+      "hit": 1
+    },
+    {
+      "arm": "blind",
+      "hit": 0
+    },
+    {
+      "arm": "cold",
+      "hit": 0
+    },
+    {
+      "arm": "blind",
+      "hit": 0
+    },
+    {
+      "arm": "blind",
+      "hit": 0
+    },
+    {
+      "arm": "cold",
+      "hit": 0
+    },
+    {
+      "arm": "blind",
+      "hit": 0
+    },
+    {
+      "arm": "cold",
+      "hit": 0
+    },
+    {
+      "arm": "blind",
+      "hit": 0
+    },
+    {
+      "arm": "blind",
+      "hit": 0
+    },
+    {
+      "arm": "cold",
+      "hit": 0
+    },
+    {
+      "arm": "blind",
+      "hit": 0
+    },
+    {
+      "arm": "blind",
+      "hit": 0
+    },
+    {
+      "arm": "cold",
+      "hit": 0
+    },
+    {
+      "arm": "blind",
+      "hit": 0
+    },
+    {
+      "arm": "cold",
+      "hit": 1
+    },
+    {
+      "arm": "cold",
+      "hit": 1
+    },
+    {
+      "arm": "cold",
+      "hit": 0
+    },
+    {
+      "arm": "blind",
+      "hit": 1
+    },
+    {
+      "arm": "blind",
+      "hit": 0
+    }
+  ],
+  "bank": [
+    {
+      "id": "293/0",
+      "control": "cold",
+      "tokens": 566,
+      "scores": null
+    },
+    {
+      "id": "293/1",
+      "control": "blind",
+      "tokens": 496,
+      "scores": [
+        120,
+        256
+      ],
+      "cold": {
+        "test_tokens": 571,
+        "mismatch": false
+      },
+      "blind": {
+        "test_tokens": 554,
+        "mismatch": false
+      },
+      "random": {
+        "test_tokens": 0,
+        "mismatch": false
+      }
+    },
+    {
+      "id": "293/2",
+      "control": "blind",
+      "tokens": 519,
+      "scores": null
+    },
+    {
+      "id": "293/3",
+      "control": "cold",
+      "tokens": 530,
+      "scores": [
+        120,
+        256
+      ],
+      "cold": {
+        "test_tokens": 605,
+        "mismatch": false
+      },
+      "blind": {
+        "test_tokens": 555,
+        "mismatch": false
+      },
+      "random": {
+        "test_tokens": 0,
+        "mismatch": false
+      }
+    },
+    {
+      "id": "293/4",
+      "control": "cold",
+      "tokens": 627,
+      "scores": [
+        27,
+        36
+      ],
+      "expression": "(List.take (k + 1) (queueA a b xs)).sum",
+      "cold": {
+        "test_tokens": 702,
+        "mismatch": true,
+        "input": [
+          1,
+          2,
+          1,
+          [
+            1,
+            3,
+            2,
+            4,
+            1
+          ]
+        ],
+        "actual": 3,
+        "expected": 10,
+        "fix": {
+          "recheck_passed": true,
+          "tokens": 705,
+          "scores": [
+            120,
+            256
+          ],
+          "actual": 10,
+          "expression": "(List.drop k (queueA a b xs)).sum",
+          "queueA_empty_changes": [
+            36,
+            188
+          ]
+        }
+      },
+      "blind": {
+        "test_tokens": 676,
+        "mismatch": true,
+        "input": [
+          1,
+          2,
+          3,
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "actual": 10,
+        "expected": 9,
+        "fix": {
+          "recheck_passed": false,
+          "tokens": 705,
+          "scores": [
+            25,
+            24
+          ],
+          "actual": 6,
+          "expression": "(List.take k (queueA a b xs)).sum"
+        }
+      },
+      "random": {
+        "test_tokens": 0,
+        "mismatch": true,
+        "input": [
+          7,
+          4,
+          1,
+          [
+            4,
+            4,
+            4,
+            2,
+            2,
+            3,
+            4,
+            8
+          ]
+        ],
+        "actual": 8,
+        "expected": 27,
+        "fix": {
+          "recheck_passed": true,
+          "tokens": 714,
+          "scores": [
+            120,
+            256
+          ],
+          "actual": 27,
+          "expression": "(List.drop k (queueA a b xs)).sum"
+        }
+      }
+    },
+    {
+      "id": "293/5",
+      "control": "blind",
+      "tokens": 618,
+      "scores": [
+        120,
+        256
+      ],
+      "cold": {
+        "test_tokens": 693,
+        "mismatch": false
+      },
+      "blind": {
+        "test_tokens": 670,
+        "mismatch": false
+      },
+      "random": {
+        "test_tokens": 0,
+        "mismatch": false
+      }
+    },
+    {
+      "id": "293/6",
+      "control": "blind",
+      "tokens": 669,
+      "scores": null
+    },
+    {
+      "id": "293/7",
+      "control": "cold",
+      "tokens": 654,
+      "scores": [
+        66,
+        151
+      ],
+      "cold": {
+        "test_tokens": 732,
+        "mismatch": false
+      },
+      "blind": {
+        "test_tokens": 674,
+        "mismatch": false
+      },
+      "random": {
+        "test_tokens": 0,
+        "mismatch": false
+      }
+    },
+    {
+      "id": "293/8",
+      "control": "blind",
+      "tokens": 584,
+      "scores": [
+        96,
+        112
+      ],
+      "cold": {
+        "test_tokens": 656,
+        "mismatch": true,
+        "fix": {
+          "recheck_passed": false,
+          "tokens": 687,
+          "scores": [
+            96,
+            112
+          ]
+        }
+      },
+      "blind": {
+        "test_tokens": 623,
+        "mismatch": true,
+        "fix": {
+          "recheck_passed": false,
+          "tokens": 690,
+          "scores": [
+            96,
+            112
+          ]
+        }
+      },
+      "random": {
+        "test_tokens": 0,
+        "mismatch": true,
+        "fix": {
+          "recheck_passed": false,
+          "tokens": 689,
+          "scores": [
+            96,
+            112
+          ]
+        }
+      }
+    },
+    {
+      "id": "293/9",
+      "control": "cold",
+      "tokens": 565,
+      "scores": [
+        90,
+        96
+      ],
+      "cold": {
+        "test_tokens": 640,
+        "mismatch": true,
+        "fix": {
+          "recheck_passed": null,
+          "tokens": 676,
+          "scores": null
+        }
+      },
+      "blind": {
+        "test_tokens": 617,
+        "mismatch": true,
+        "fix": {
+          "recheck_passed": null,
+          "tokens": 676,
+          "scores": null
+        }
+      },
+      "random": {
+        "test_tokens": 0,
+        "mismatch": true,
+        "fix": {
+          "recheck_passed": false,
+          "tokens": 692,
+          "scores": [
+            42,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "id": "293/10",
+      "control": "cold",
+      "tokens": 582,
+      "scores": [
+        102,
+        115
+      ],
+      "cold": {
+        "test_tokens": 657,
+        "mismatch": true,
+        "fix": {
+          "recheck_passed": false,
+          "tokens": 668,
+          "scores": [
+            114,
+            194
+          ]
+        }
+      },
+      "blind": {
+        "test_tokens": 636,
+        "mismatch": true,
+        "fix": {
+          "recheck_passed": false,
+          "tokens": 679,
+          "scores": [
+            114,
+            194
+          ]
+        }
+      },
+      "random": {
+        "test_tokens": 0,
+        "mismatch": true,
+        "fix": {
+          "recheck_passed": false,
+          "tokens": 673,
+          "scores": [
+            114,
+            194
+          ]
+        }
+      }
+    },
+    {
+      "id": "293/11",
+      "control": "blind",
+      "tokens": 567,
+      "scores": [
+        90,
+        96
+      ],
+      "cold": {
+        "test_tokens": 642,
+        "mismatch": true,
+        "fix": {
+          "recheck_passed": false,
+          "tokens": 675,
+          "scores": [
+            42,
+            32
+          ]
+        }
+      },
+      "blind": {
+        "test_tokens": 630,
+        "mismatch": true,
+        "fix": {
+          "recheck_passed": true,
+          "tokens": 677,
+          "scores": [
+            120,
+            256
+          ]
+        }
+      },
+      "random": {
+        "test_tokens": 0,
+        "mismatch": false
+      }
+    },
+    {
+      "id": "293/12",
+      "control": "blind",
+      "tokens": 773,
+      "scores": [
+        116,
+        188
+      ],
+      "cold": {
+        "test_tokens": 848,
+        "mismatch": true,
+        "fix": {
+          "recheck_passed": false,
+          "tokens": 853,
+          "scores": [
+            116,
+            188
+          ]
+        }
+      },
+      "blind": {
+        "test_tokens": 785,
+        "mismatch": false
+      },
+      "random": {
+        "test_tokens": 0,
+        "mismatch": false
+      }
+    },
+    {
+      "id": "293/13",
+      "control": "cold",
+      "tokens": 727,
+      "scores": [
+        90,
+        96
+      ],
+      "cold": {
+        "test_tokens": 796,
+        "mismatch": true,
+        "fix": {
+          "recheck_passed": true,
+          "tokens": 824,
+          "scores": [
+            120,
+            256
+          ]
+        }
+      },
+      "blind": {
+        "test_tokens": 779,
+        "mismatch": true,
+        "fix": {
+          "recheck_passed": true,
+          "tokens": 818,
+          "scores": [
+            120,
+            256
+          ]
+        }
+      },
+      "random": {
+        "test_tokens": 0,
+        "mismatch": false
+      }
+    },
+    {
+      "id": "293/14",
+      "control": "cold",
+      "tokens": 747,
+      "scores": null
+    },
+    {
+      "id": "293/15",
+      "control": "blind",
+      "tokens": 731,
+      "scores": [
+        90,
+        96
+      ],
+      "cold": {
+        "test_tokens": 806,
+        "mismatch": true,
+        "fix": {
+          "recheck_passed": true,
+          "tokens": 828,
+          "scores": [
+            120,
+            256
+          ]
+        }
+      },
+      "blind": {
+        "test_tokens": 792,
+        "mismatch": true,
+        "fix": {
+          "recheck_passed": true,
+          "tokens": 843,
+          "scores": [
+            120,
+            256
+          ]
+        }
+      },
+      "random": {
+        "test_tokens": 0,
+        "mismatch": true,
+        "fix": {
+          "recheck_passed": true,
+          "tokens": 831,
+          "scores": [
+            120,
+            256
+          ]
+        }
+      }
+    },
+    {
+      "id": "293/16",
+      "control": "cold",
+      "tokens": 597,
+      "scores": null
+    },
+    {
+      "id": "293/17",
+      "control": "blind",
+      "tokens": 565,
+      "scores": [
+        120,
+        256
+      ],
+      "cold": {
+        "test_tokens": 640,
+        "mismatch": false
+      },
+      "blind": {
+        "test_tokens": 617,
+        "mismatch": false
+      },
+      "random": {
+        "test_tokens": 0,
+        "mismatch": false
+      }
+    },
+    {
+      "id": "293/18",
+      "control": "blind",
+      "tokens": 571,
+      "scores": [
+        120,
+        256
+      ],
+      "cold": {
+        "test_tokens": 646,
+        "mismatch": false
+      },
+      "blind": {
+        "test_tokens": 636,
+        "mismatch": false
+      },
+      "random": {
+        "test_tokens": 0,
+        "mismatch": false
+      }
+    },
+    {
+      "id": "293/19",
+      "control": "cold",
+      "tokens": 569,
+      "scores": [
+        120,
+        256
+      ],
+      "cold": {
+        "test_tokens": 644,
+        "mismatch": false
+      },
+      "blind": {
+        "test_tokens": 627,
+        "mismatch": false
+      },
+      "random": {
+        "test_tokens": 0,
+        "mismatch": false
+      }
+    },
+    {
+      "id": "293/20",
+      "control": "cold",
+      "tokens": 756,
+      "scores": null
+    },
+    {
+      "id": "293/21",
+      "control": "blind",
+      "tokens": 727,
+      "scores": [
+        120,
+        256
+      ],
+      "cold": {
+        "test_tokens": 802,
+        "mismatch": false
+      },
+      "blind": {
+        "test_tokens": 779,
+        "mismatch": false
+      },
+      "random": {
+        "test_tokens": 0,
+        "mismatch": false
+      }
+    },
+    {
+      "id": "293/22",
+      "control": "blind",
+      "tokens": 737,
+      "scores": [
+        120,
+        256
+      ],
+      "cold": {
+        "test_tokens": 815,
+        "mismatch": false
+      },
+      "blind": {
+        "test_tokens": 789,
+        "mismatch": false
+      },
+      "random": {
+        "test_tokens": 0,
+        "mismatch": false
+      }
+    },
+    {
+      "id": "293/23",
+      "control": "cold",
+      "tokens": 731,
+      "scores": [
+        120,
+        256
+      ],
+      "cold": {
+        "test_tokens": 803,
+        "mismatch": false
+      },
+      "blind": {
+        "test_tokens": 792,
+        "mismatch": false
+      },
+      "random": {
+        "test_tokens": 0,
+        "mismatch": false
+      }
+    },
+    {
+      "id": "293/24",
+      "control": "blind",
+      "tokens": 548,
+      "scores": null
+    },
+    {
+      "id": "293/25",
+      "control": "cold",
+      "tokens": 530,
+      "scores": [
+        120,
+        256
+      ],
+      "cold": {
+        "test_tokens": 605,
+        "mismatch": false
+      },
+      "blind": {
+        "test_tokens": 555,
+        "mismatch": false
+      },
+      "random": {
+        "test_tokens": 0,
+        "mismatch": false
+      }
+    },
+    {
+      "id": "293/26",
+      "control": "cold",
+      "tokens": 542,
+      "scores": null
+    },
+    {
+      "id": "293/27",
+      "control": "blind",
+      "tokens": 506,
+      "scores": null
+    },
+    {
+      "id": "293/28",
+      "control": "blind",
+      "tokens": 666,
+      "scores": null
+    },
+    {
+      "id": "293/29",
+      "control": "cold",
+      "tokens": 654,
+      "scores": [
+        72,
+        126
+      ],
+      "cold": {
+        "test_tokens": 729,
+        "mismatch": false
+      },
+      "blind": {
+        "test_tokens": 677,
+        "mismatch": false
+      },
+      "random": {
+        "test_tokens": 0,
+        "mismatch": false
+      }
+    },
+    {
+      "id": "293/30",
+      "control": "cold",
+      "tokens": 676,
+      "scores": [
+        88,
+        131
+      ],
+      "expression": "(List.take (k - 1) (List.filter (fun x => x ≠ a ∧ x ≠ b) xs) ++ List.filter (fun x => x = a ∨ x = b) xs) |> List.drop k |> List.sum",
+      "cold": {
+        "test_tokens": 745,
+        "mismatch": false,
+        "input": [
+          1,
+          2,
+          3,
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "actual": 0,
+        "expected": 0
+      },
+      "blind": {
+        "test_tokens": 693,
+        "mismatch": true,
+        "input": [
+          1,
+          2,
+          2,
+          [
+            0,
+            1,
+            0,
+            2,
+            3,
+            1,
+            0,
+            2
+          ]
+        ],
+        "actual": 5,
+        "expected": 9,
+        "fix": {
+          "recheck_passed": true,
+          "tokens": 796,
+          "scores": [
+            120,
+            256
+          ],
+          "actual": 9,
+          "expression": "List.sum (List.drop k ((List.filter (fun x => x ≠ a ∧ x ≠ b) xs) ++ (List.filter (fun x => x = a ∨ x = b) xs)))"
+        }
+      },
+      "random": {
+        "test_tokens": 0,
+        "mismatch": true,
+        "input": [
+          2,
+          1,
+          1,
+          [
+            3,
+            2,
+            1,
+            5,
+            7,
+            8
+          ]
+        ],
+        "actual": 1,
+        "expected": 23,
+        "fix": {
+          "recheck_passed": true,
+          "tokens": 790,
+          "scores": [
+            77,
+            165
+          ],
+          "actual": 23,
+          "expression": "List.sum (List.drop k (List.filter (fun x => x ≠ a ∧ x ≠ b) xs) ++ List.filter (fun x => x = a ∨ x = b) xs)"
+        }
+      }
+    },
+    {
+      "id": "293/31",
+      "control": "blind",
+      "tokens": 626,
+      "scores": [
+        120,
+        256
+      ],
+      "cold": {
+        "test_tokens": 710,
+        "mismatch": false
+      },
+      "blind": {
+        "test_tokens": 684,
+        "mismatch": false
+      },
+      "random": {
+        "test_tokens": 0,
+        "mismatch": false
+      }
+    }
+  ]
+}
